@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黄平智慧排水 - 动态GIS一张图</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://webapi.amap.com/maps?v=1.4.15&key=889dc7d3059320fac2451ed0dee2d863"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">💧</div>
+                <div class="logo-text-container">
+                    <span class="logo-title">黄平智慧排水</span>
+                    <span class="logo-subtitle">Smart Drainage System</span>
+                </div>
+            </div>
+            <div class="breadcrumb">
+                <div class="breadcrumb-item">
+                    <span class="breadcrumb-icon">🏠</span>
+                    <span>首页</span>
+                </div>
+                <span class="separator">›</span>
+                <div class="breadcrumb-item current">
+                    <span class="breadcrumb-icon">🗺️</span>
+                    <span>动态GIS一张图</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="search-container">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" placeholder="搜索位置、设施、数据...">
+                    <div class="search-shortcut">Ctrl+K</div>
+                </div>
+            </div>
+            <div class="header-widgets">
+                <div class="weather-widget">
+                    <div class="weather-icon">☀️</div>
+                    <div class="weather-info">
+                        <span class="temperature">20°C</span>
+                        <span class="weather-desc">晴朗</span>
+                    </div>
+                </div>
+                <div class="notification-widget">
+                    <div class="notification-icon">🔔</div>
+                    <div class="notification-badge">3</div>
+                </div>
+                <div class="user-widget">
+                    <div class="user-avatar">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%234F46E5'/%3E%3Ctext x='50' y='55' text-anchor='middle' fill='white' font-size='24' font-weight='bold'%3E管%3C/text%3E%3C/svg%3E" alt="用户头像">
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">管理员</span>
+                        <span class="user-role">系统管理员</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">功能菜单</div>
+                <div class="sidebar-subtitle">System Functions</div>
+            </div>
+            <nav class="menu">
+                <ul class="menu-list">
+                    <li class="menu-item active">
+                        <div class="menu-item-content">
+                            <div class="menu-icon-wrapper">
+                                <span class="menu-icon">🗺️</span>
+                                <div class="menu-icon-glow"></div>
+                            </div>
+                            <div class="menu-text-container">
+                                <span class="menu-text">动态GIS一张图</span>
+                                <span class="menu-desc">实时地图监控</span>
+                            </div>
+                            <div class="menu-indicator active"></div>
+                        </div>
+                    </li>
+                    <li class="menu-item">
+                        <div class="menu-item-content">
+                            <div class="menu-icon-wrapper">
+                                <span class="menu-icon">📊</span>
+                                <div class="menu-icon-glow"></div>
+                            </div>
+                            <div class="menu-text-container">
+                                <span class="menu-text">数据看板</span>
+                                <span class="menu-desc">数据分析展示</span>
+                            </div>
+                            <span class="menu-arrow">▼</span>
+                        </div>
+                        <ul class="submenu">
+                            <li class="submenu-item">
+                                <span class="submenu-icon">📈</span>
+                                <span class="submenu-text">实时监控</span>
+                            </li>
+                            <li class="submenu-item">
+                                <span class="submenu-icon">📉</span>
+                                <span class="submenu-text">统计分析</span>
+                            </li>
+                            <li class="submenu-item">
+                                <span class="submenu-icon">📋</span>
+                                <span class="submenu-text">报表中心</span>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="menu-item">
+                        <div class="menu-item-content">
+                            <div class="menu-icon-wrapper">
+                                <span class="menu-icon">🏢</span>
+                                <div class="menu-icon-glow"></div>
+                            </div>
+                            <div class="menu-text-container">
+                                <span class="menu-text">资产管理</span>
+                                <span class="menu-desc">设备设施管理</span>
+                            </div>
+                            <span class="menu-arrow">▼</span>
+                        </div>
+                        <ul class="submenu">
+                            <li class="submenu-item">
+                                <span class="submenu-icon">🔧</span>
+                                <span class="submenu-text">管网管理</span>
+                            </li>
+                            <li class="submenu-item">
+                                <span class="submenu-icon">⚡</span>
+                                <span class="submenu-text">泵站管理</span>
+                            </li>
+                            <li class="submenu-item">
+                                <span class="submenu-icon">🔩</span>
+                                <span class="submenu-text">设备管理</span>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="menu-item">
+                        <div class="menu-item-content">
+                            <div class="menu-icon-wrapper">
+                                <span class="menu-icon">⚙️</span>
+                                <div class="menu-icon-glow"></div>
+                            </div>
+                            <div class="menu-text-container">
+                                <span class="menu-text">运维管理</span>
+                                <span class="menu-desc">运行维护管理</span>
+                            </div>
+                            <span class="menu-arrow">▼</span>
+                        </div>
+                        <ul class="submenu">
+                            <li class="submenu-item">
+                                <span class="submenu-icon">🚶</span>
+                                <span class="submenu-text">巡检管理</span>
+                            </li>
+                            <li class="submenu-item">
+                                <span class="submenu-icon">🔨</span>
+                                <span class="submenu-text">维修管理</span>
+                            </li>
+                            <li class="submenu-item">
+                                <span class="submenu-icon">🛠️</span>
+                                <span class="submenu-text">保养管理</span>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="menu-item">
+                        <div class="menu-item-content">
+                            <div class="menu-icon-wrapper">
+                                <span class="menu-icon">🎯</span>
+                                <div class="menu-icon-glow"></div>
+                            </div>
+                            <div class="menu-text-container">
+                                <span class="menu-text">决策支持</span>
+                                <span class="menu-desc">智能决策分析</span>
+                            </div>
+                            <span class="menu-arrow">▼</span>
+                        </div>
+                        <ul class="submenu">
+                            <li class="submenu-item">
+                                <span class="submenu-icon">⚠️</span>
+                                <span class="submenu-text">预警预测</span>
+                            </li>
+                            <li class="submenu-item">
+                                <span class="submenu-icon">🚨</span>
+                                <span class="submenu-text">应急指挥</span>
+                            </li>
+                            <li class="submenu-item">
+                                <span class="submenu-icon">💡</span>
+                                <span class="submenu-text">方案优化</span>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="menu-item">
+                        <div class="menu-item-content">
+                            <div class="menu-icon-wrapper">
+                                <span class="menu-icon">📁</span>
+                                <div class="menu-icon-glow"></div>
+                            </div>
+                            <div class="menu-text-container">
+                                <span class="menu-text">数据管理</span>
+                                <span class="menu-desc">数据资源管理</span>
+                            </div>
+                            <span class="menu-arrow">▼</span>
+                        </div>
+                        <ul class="submenu">
+                            <li class="submenu-item">
+                                <span class="submenu-icon">📥</span>
+                                <span class="submenu-text">数据采集</span>
+                            </li>
+                            <li class="submenu-item">
+                                <span class="submenu-icon">🧹</span>
+                                <span class="submenu-text">数据清洗</span>
+                            </li>
+                            <li class="submenu-item">
+                                <span class="submenu-icon">💾</span>
+                                <span class="submenu-text">数据备份</span>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="menu-item">
+                        <div class="menu-item-content">
+                            <div class="menu-icon-wrapper">
+                                <span class="menu-icon">🔧</span>
+                                <div class="menu-icon-glow"></div>
+                            </div>
+                            <div class="menu-text-container">
+                                <span class="menu-text">系统管理</span>
+                                <span class="menu-desc">系统配置管理</span>
+                            </div>
+                            <span class="menu-arrow">▼</span>
+                        </div>
+                        <ul class="submenu">
+                            <li class="submenu-item">
+                                <span class="submenu-icon">👥</span>
+                                <span class="submenu-text">用户管理</span>
+                            </li>
+                            <li class="submenu-item">
+                                <span class="submenu-icon">🔐</span>
+                                <span class="submenu-text">权限管理</span>
+                            </li>
+                            <li class="submenu-item">
+                                <span class="submenu-icon">⚙️</span>
+                                <span class="submenu-text">系统设置</span>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div id="map-container"></div>
+            
+            <!-- Map Controls -->
+            <div class="map-controls">
+                <div class="control-group">
+                    <div class="control-btn zoom-in" title="放大">
+                        <span class="control-icon">+</span>
+                        <div class="control-tooltip">放大</div>
+                    </div>
+                    <div class="control-btn zoom-out" title="缩小">
+                        <span class="control-icon">−</span>
+                        <div class="control-tooltip">缩小</div>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <div class="control-btn layers" title="图层">
+                        <span class="control-icon">📊</span>
+                        <div class="control-tooltip">图层</div>
+                    </div>
+                    <div class="control-btn fullscreen" title="全屏">
+                        <span class="control-icon">⛶</span>
+                        <div class="control-tooltip">全屏</div>
+                    </div>
+                </div>
+                <div class="control-group">
+                    <div class="control-btn location" title="定位">
+                        <span class="control-icon">📍</span>
+                        <div class="control-tooltip">定位</div>
+                    </div>
+                    <div class="control-btn measure" title="测量">
+                        <span class="control-icon">📏</span>
+                        <div class="control-tooltip">测量</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mini Map -->
+            <div class="mini-map">
+                <div class="mini-map-header">
+                    <span class="mini-map-title">导航</span>
+                    <div class="mini-map-controls">
+                        <div class="mini-map-btn expand">⛶</div>
+                        <div class="mini-map-btn close">✕</div>
+                    </div>
+                </div>
+                <div id="mini-map-container"></div>
+            </div>
+
+            <!-- Map Info Panel -->
+            <div class="map-info-panel">
+                <div class="info-panel-header">
+                    <span class="info-panel-title">地图信息</span>
+                    <div class="info-panel-toggle">−</div>
+                </div>
+                <div class="info-panel-content">
+                    <div class="info-item">
+                        <span class="info-label">坐标</span>
+                        <span class="info-value" id="coordinates">106.9327, 26.9344</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">缩放级别</span>
+                        <span class="info-value" id="zoom-level">12</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">地图模式</span>
+                        <span class="info-value">卫星影像</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
